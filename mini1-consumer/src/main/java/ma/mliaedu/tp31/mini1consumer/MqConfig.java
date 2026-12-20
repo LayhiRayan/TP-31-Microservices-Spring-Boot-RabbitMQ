@@ -1,0 +1,13 @@
+package ma.mliaedu.tp31.mini1consumer;
+import org.springframework.amqp.core.*;
+import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+@Configuration
+public class MqConfig {
+ public static final String QUEUE="2ite_micro_message_queue", EXCHANGE="2ite_micro_message_exchange", ROUTING_KEY="message_routingKey";
+ @Bean Queue messageQueue(){return new Queue(QUEUE,true);}
+ @Bean TopicExchange messageExchange(){return new TopicExchange(EXCHANGE,true,false);}
+ @Bean Binding messageBinding(Queue messageQueue,TopicExchange messageExchange){return BindingBuilder.bind(messageQueue).to(messageExchange).with(ROUTING_KEY);}
+ @Bean Jackson2JsonMessageConverter jsonConverter(){return new Jackson2JsonMessageConverter();}
+}
