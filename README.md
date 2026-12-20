@@ -2,40 +2,7 @@
 
 Ce dépôt contient les deux mini-projets du TP sous forme d'un projet Maven multi-module. Java 17 et Maven sont nécessaires. Le fichier `compose.yaml` démarre RabbitMQ (interface de gestion incluse) et MySQL avec une base `testdb`.
 
-**Important sous Windows :** utilisez un JDK 17 (ou 21) pour Maven. Dans IntelliJ, sélectionnez-le dans **File > Project Structure > Project SDK**, puis dans **Settings > Build, Execution, Deployment > Build Tools > Maven > Runner > JRE**. Vérifiez dans le terminal avec `mvn -version` : la ligne Java doit afficher 17 ou supérieur. Java 8 ne peut pas exécuter Spring Boot 3.
 
-## Démarrer les dépendances
-
-Depuis ce dossier :
-
-```powershell
-docker compose up -d
-docker compose ps
-```
-
-RabbitMQ : interface http://localhost:15672 (identifiants locaux `guest` / `guest`), AMQP sur `5672`. MySQL est sur `3306`, base `testdb`, utilisateur `root`, mot de passe `root`. Ces identifiants sont destinés à l'environnement local du TP.
-
-## Mini-projet 1 — message JSON
-
-Dans deux terminaux PowerShell, commencez par revenir à la racine `tp31` (si vous êtes dans `mini1-consumer`, `cd ..`) :
-
-```powershell
-cd C:\Users\rayan\Documents\Codex\2026-12-19\mliaedu-tableau-de-bord-mes-cours\work\tp31
-mvn -pl mini1-consumer -am spring-boot:run
-```
-
-```powershell
-cd C:\Users\rayan\Documents\Codex\2026-12-19\mliaedu-tableau-de-bord-mes-cours\work\tp31
-mvn -pl mini1-producer -am spring-boot:run
-```
-
-Le consumer écoute `2ite_micro_message_queue`; Spring déclare l'exchange topic `2ite_micro_message_exchange`, la queue durable et le binding `message_routingKey`. Les applications partagent le même contrat JSON.
-
-```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:8123/publish -ContentType 'application/json' -Body '{"message":"Bonjour depuis le TP 31"}'
-```
-
-Réponse attendue : `Message Published`. Le consumer affiche le message avec un identifiant UUID et la date générés par le producer. Vérifier aussi l'exchange, la queue et son binding à `http://localhost:15672`.
 
 ### Captures d'écran — mini-projet 1
 
